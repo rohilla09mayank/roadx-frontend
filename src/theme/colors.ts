@@ -36,5 +36,9 @@ export const Colors = {
 } as const;
 
 export type ThemeMode = keyof typeof Colors;
-export type ThemeColors = typeof Colors.light;
+
+export type ThemeColors = {
+  [Key in keyof typeof Colors.light]: string;
+};
+
 export type ThemeColorKey = keyof ThemeColors;
