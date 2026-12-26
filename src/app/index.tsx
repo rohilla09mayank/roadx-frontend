@@ -1,4 +1,6 @@
-﻿import { router } from "expo-router";
+﻿import { useAuthStore } from "@/features/auth/store/auth-store";
+import { router } from "expo-router";
+import { useEffect } from "react";
 import {
   Pressable,
   StyleSheet,
@@ -10,8 +12,25 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "@/theme";
 
 export default function WelcomeScreen() {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
 
+  const isAuthenticated = useAuthStore(
+    (state) => state.isAuthenticated
+  );
+
+  const isInitialized = useAuthStore(
+    (state) => state.isInitialized
+  );
+
+  useEffect(() => {
+    if (isInitialized && isAuthenticated) {
+      router.replace("/(tabs)");
+    }
+  }, [isInitialized, isAuthenticated]);
+
+  if (!isInitialized || isAuthenticated) {
+    return null;
+  }
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background }]}
@@ -239,4 +258,5 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
 });
+
 
